@@ -8,6 +8,7 @@ import 'package:cosmic_focus/shared/widgets/social_login_row.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_typography.dart';
 import '../../shared/widgets/language_selector.dart';
+import '../auth/login_screen.dart';
 import 'widgets/onboarding_content.dart';
 
 // Schermata di onboarding con PageView e animazioni Lottie
@@ -64,21 +65,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _handleContinue() {
-    if (_currentPage == _slides.length - 1) {
-      // Vai alla home
-      _navigateToHome();
-    } else {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    }
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+    );
   }
 
-  void _navigateToHome() {
-    // TODO: Naviga alla home
-    print('Navigate to home');
-  }
 
   @override
   Widget build(BuildContext context) {

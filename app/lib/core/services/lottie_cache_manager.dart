@@ -19,6 +19,7 @@ class LottieCacheManager {
     'assets/animations/astronaut_rocket.json',
     'assets/animations/planet_animation.json',
     'assets/animations/astronaut_reward.json',
+    'assets/animations/astronaut_write.json',
   ];
 
   // Metodo per pre-caricare le animazioni

@@ -133,6 +133,19 @@ class AppStrings {
   static String get errorInvalidEmail => _getText('error_invalid_email');
   static String get errorWeakPassword => _getText('error_weak_password');
   static String get errorUserNotFound => _getText('error_user_not_found');
+  static String get errorRequiredField => _getText('error_required_field');
+  static String get errorPasswordMismatch => _getText('error_password_mismatch');
+
+  // ====================== AUTH ===================
+
+  static String get authWelcomeBackTitle => _getText('auth_welcome_back_title');
+  static String get authLoginSubtitle => _getText('auth_login_subtitle');
+  static String get authCreateAccountTitle => _getText('auth_create_account_title');
+  static String get authRegisterSubtitle => _getText('auth_register_subtitle');
+  static String get authNameLabel => _getText('auth_name_label');
+  static String get authConfirmPasswordLabel => _getText('auth_confirm_password_label');
+  static String get authRememberMe => _getText('auth_remember_me');
+  static String get commonAccept => _getText('common_accept');
 
   // ==================== METODO HELPER ====================
 
@@ -169,6 +182,16 @@ class AppStrings {
       'auth_login': 'Accedi',
       'auth_register': 'Registrati',
       'auth_forgot_password': 'Password dimenticata?',
+      'auth_welcome_back_title': 'Bentornato su Focus',
+      'auth_login_subtitle': 'Accedi per continuare',
+      'auth_create_account_title': 'Crea il tuo account',
+      'auth_register_subtitle': 'Registrati per iniziare a usare Focus',
+      'auth_name_label': 'Nome',
+      'auth_confirm_password_label': 'Conferma password',
+      'auth_remember_me': 'Ricordami',
+      'common_accept': 'Accetto i',
+
+
 
       // Home
       'home_title': 'Missione del Giorno',
@@ -250,6 +273,8 @@ class AppStrings {
       'error_invalid_email': 'Email non valida.',
       'error_weak_password': 'La password deve contenere almeno 6 caratteri.',
       'error_user_not_found': 'Utente non trovato.',
+      'error_required_field': 'Campo obbligatorio.',
+      'error_password_mismatch': 'Le password non coincidono.',
     },
 
     'fr': {
@@ -276,6 +301,16 @@ class AppStrings {
       'auth_login': 'Connexion',
       'auth_register': 'S\'inscrire',
       'auth_forgot_password': 'Mot de passe oublié?',
+      'auth_welcome_back_title': 'Bienvenue sur Focus',
+      'auth_login_subtitle': 'Connecte-toi pour continuer',
+      'auth_create_account_title': 'Crée ton compte',
+      'auth_register_subtitle': 'Inscris-toi pour commencer à utiliser Focus',
+      'auth_name_label': 'Nom',
+      'auth_confirm_password_label': 'Confirme le mot de passe',
+      'auth_remember_me': 'Se souvenir de moi',
+      'common_accept': 'J’accepte les',
+
+
 
       // Home
       'home_title': 'Mission du Jour',
@@ -357,6 +392,8 @@ class AppStrings {
       'error_invalid_email': 'Email invalide.',
       'error_weak_password': 'Le mot de passe doit contenir au moins 6 caractères.',
       'error_user_not_found': 'Utilisateur introuvable.',
+      'error_required_field': 'Champ obligatoire.',
+      'error_password_mismatch': 'Les mots de passe ne correspondent pas.',
     },
 
     'en': {
@@ -383,6 +420,15 @@ class AppStrings {
       'auth_login': 'Login',
       'auth_register': 'Sign Up',
       'auth_forgot_password': 'Forgot password?',
+      'auth_welcome_back_title': 'Welcome back to Focus',
+      'auth_login_subtitle': 'Sign in to continue',
+      'auth_create_account_title': 'Create your account',
+      'auth_register_subtitle': 'Sign up to start using Focus',
+      'auth_name_label': 'Name',
+      'auth_confirm_password_label': 'Confirm password',
+      'auth_remember_me': 'Remember me',
+      'common_accept': 'I accept the',
+
 
       // Home
       'home_title': 'Today\'s Mission',
@@ -464,6 +510,8 @@ class AppStrings {
       'error_invalid_email': 'Invalid email.',
       'error_weak_password': 'Password must be at least 6 characters.',
       'error_user_not_found': 'User not found.',
+      'error_required_field': 'Required field.',
+      'error_password_mismatch': 'Passwords do not match.',
     },
   };
 }

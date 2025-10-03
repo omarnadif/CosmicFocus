@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as sb;
+
 import 'core/constants/app_colors.dart';
 import 'core/constants/app_typography.dart';
 import 'features/onboarding/onboarding_screen.dart';
+import 'features/home/home_screen.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Status bar trasparente
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -16,11 +19,17 @@ void main() {
     ),
   );
 
-  runApp(
-    const ProviderScope(
-      child: CosmicFocusApp(),
-    ),
+  await dotenv.load(fileName: '.env');
+  final supabaseUrl = dotenv.env['SUPABASE_URL']!;
+  final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY']!;
+
+  await sb.Supabase.initialize(
+    url: supabaseUrl,
+    anonKey: supabaseAnonKey,
+    debug: true,
   );
+
+  runApp(const ProviderScope(child: CosmicFocusApp()));
 }
 
 class CosmicFocusApp extends StatelessWidget {
@@ -48,7 +57,28 @@ class CosmicFocusApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const OnboardingScreen(),
+      home: const AuthGate(),
+    );
+  }
+}
+
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key});
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  final _client = sb.Supabase.instance.client;
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<sb.AuthState>(
+      stream: _client.auth.onAuthStateChange,
+      builder: (context, snapshot) {
+        final session = snapshot.data?.session ?? _client.auth.currentSession;
+        return session != null ? const HomeScreen() : const OnboardingScreen();
+      },
     );
   }
 }
